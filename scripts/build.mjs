@@ -6,7 +6,7 @@ import postcss from 'postcss';
 import cssnano from 'cssnano';
 import { execSync } from 'child_process';
 
-const ROOT = '/data/data/com.termux/files/home/blistartunivers';
+const ROOT = join(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist');
 const MOTOR = join(ROOT, 'motor');
 const GALLERY = join(MOTOR, 'gallery');
