@@ -2,7 +2,6 @@ name: Pin Actions
 
 on:
   pull_request:
-    paths: ['.github/workflows/**']
   push:
     branches: [main, master]
     paths: ['.github/workflows/**']
