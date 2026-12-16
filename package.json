@@ -10,7 +10,7 @@
     "lighthouse": "lhci autorun"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.15.1",
+    "@lhci/cli": "^0.17.0",
     "cssnano": "^9.0.5",
     "html-minifier-terser": "^7.2.0",
     "postcss": "^8.5.28",
@@ -18,5 +18,10 @@
     "serve": "^14.2.8",
     "terser": "^5.51.2",
     "workbox-cli": "^7.4.1"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "tmp": "0.2.7",
+    "body-parser": "1.20.9"
   }
 }
