@@ -25,6 +25,10 @@
     "body-parser": "1.20.9",
     "css-what": "8.1.0",
     "glob": "14.0.6",
-    "minimatch": "11.0.13"
+    "minimatch": "11.0.13",
+    "semver": "7.8.6",
+    "normalize-package-data": {
+      "semver": "7.8.6"
+    }
   }
 }
