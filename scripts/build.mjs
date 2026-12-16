@@ -4,9 +4,10 @@ import { minify } from 'terser';
 import { minify as minifyHtml } from 'html-minifier-terser';
 import postcss from 'postcss';
 import cssnano from 'cssnano';
-import { execSync } from 'child_process';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = join(import.meta.dirname, '..');
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DIST = join(ROOT, 'dist');
 const MOTOR = join(ROOT, 'motor');
 const GALLERY = join(MOTOR, 'gallery');
@@ -64,7 +65,10 @@ function hashFile(content) {
 async function compileTypeScript() {
   console.log('  Compilando TypeScript...');
   try {
-    execSync('npx tsc --project tsconfig.json', { cwd: ROOT, stdio: 'inherit' });
+    const compiler = join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
+    execFileSync(process.execPath, [compiler, '--project', 'tsconfig.json'], {
+      cwd: ROOT, stdio: 'inherit'
+    });
     console.log('  ✓ TypeScript compilado');
   } catch (e) {
     console.error('  ✗ Error compilando TypeScript:', e.message);
