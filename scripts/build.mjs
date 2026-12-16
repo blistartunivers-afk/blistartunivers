@@ -4,9 +4,9 @@ import { minify } from 'terser';
 import { minify as minifyHtml } from 'html-minifier-terser';
 import postcss from 'postcss';
 import cssnano from 'cssnano';
-import { execSync } from 'child_process';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = '/data/data/com.termux/files/home/blistartunivers';
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DIST = join(ROOT, 'dist');
 const MOTOR = join(ROOT, 'motor');
 const GALLERY = join(MOTOR, 'gallery');
