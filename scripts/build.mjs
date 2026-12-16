@@ -61,17 +61,6 @@ function hashFile(content) {
   return Math.abs(hash).toString(36).substring(0, 8);
 }
 
-async function compileTypeScript() {
-  console.log('  Compilando TypeScript...');
-  try {
-    execSync('npx tsc --project tsconfig.json', { cwd: ROOT, stdio: 'inherit' });
-    console.log('  ✓ TypeScript compilado');
-  } catch (e) {
-    console.error('  ✗ Error compilando TypeScript:', e.message);
-    throw e;
-  }
-}
-
 async function processMotorHtml(html) {
   let result = html;
   
@@ -120,9 +109,6 @@ async function build() {
   mkdirSync(join(DIST, 'motor'), { recursive: true });
   mkdirSync(join(DIST, 'motor', 'gallery'), { recursive: true });
   
-  // 1. Compilar TypeScript primero
-  await compileTypeScript();
-  
   const swRegistration = `<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(r=>console.log('[SW] Registered:',r.scope)).catch(e=>console.warn('[SW] Registration failed:',e))}</script>`;
   
   console.log('  Minificando index.html (root)...');
@@ -149,15 +135,10 @@ async function build() {
   const finalMotorHtmlWithSw = finalMotorHtml.replace('</body>', swRegistration + '</body>');
   writeFileSync(join(DIST, 'motor', 'index.html'), finalMotorHtmlWithSw);
   
-  console.log('  Minificando dream-loader.v2.js (compilado)...');
+  console.log('  Minificando dream-loader.v2.js...');
   const loaderJs = readFileSync(join(MOTOR, 'dream-loader.v2.js'), 'utf-8');
   const minifiedLoader = await minifyJs(loaderJs);
   writeFileSync(join(DIST, 'motor', 'dream-loader.v2.js'), minifiedLoader);
-  
-  console.log('  Minificando cppn-engine.js (compilado)...');
-  const engineJs = readFileSync(join(MOTOR, 'cppn-engine.js'), 'utf-8');
-  const minifiedEngine = await minifyJs(engineJs);
-  writeFileSync(join(DIST, 'motor', 'cppn-engine.js'), minifiedEngine);
   
   console.log('  Copiando galeria...');
   copyDir(GALLERY, join(DIST, 'motor', 'gallery'));
@@ -179,7 +160,6 @@ async function build() {
       'index.html': hashFile(readFileSync(join(DIST, 'index.html'), 'utf-8')),
       'motor/index.html': hashFile(readFileSync(join(DIST, 'motor', 'index.html'), 'utf-8')),
       'motor/dream-loader.v2.js': hashFile(readFileSync(join(DIST, 'motor', 'dream-loader.v2.js'), 'utf-8')),
-      'motor/cppn-engine.js': hashFile(readFileSync(join(DIST, 'motor', 'cppn-engine.js'), 'utf-8')),
     }
   };
   writeFileSync(join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 2));

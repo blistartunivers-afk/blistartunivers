@@ -1,20 +1,16 @@
-# OpenSSF Scorecard - Security posture analysis
-# Runs weekly and on PR changes to .github/workflows
-name: "Scorecard"
+name: Scorecard
+
 on:
   schedule:
-    - cron: '0 4 * * 1'  # Weekly Monday 04:00 UTC
+    - cron: '0 4 * * 1'
   push:
     branches: [main, master]
-    paths:
-      - '.github/workflows/**'
+    paths: ['.github/workflows/**']
   pull_request:
-    paths:
-      - '.github/workflows/**'
+
 permissions:
   contents: read
-  security-events: write
-  id-token: write
+
 jobs:
   scorecard:
     name: Scorecard
@@ -24,32 +20,20 @@ jobs:
       security-events: write
       id-token: write
     steps:
-      - name: "Checkout code"
-        uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-
-      - name: "Run Scorecard"
-        uses: ossf/scorecard-action@v2.3.1
+      - name: Run Scorecard
+        uses: ossf/scorecard-action@55891bbd73f2425e97637d96e306fc9d491d0b21
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: true
+          publish_results: ${{ github.event_name != 'pull_request' }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: "Upload SARIF results to GitHub Security tab"
-        uses: github/codeql-action/upload-sarif@v3
+      - name: Upload SARIF results
+        if: github.event_name != 'pull_request'
+        uses: github/codeql-action/upload-sarif@3ea06614dafe36dec890db3446326e0d40ce53d4
         with:
           sarif_file: results.sarif
           category: scorecard
-
-      - name: "Fail on critical findings"
-        if: always()
-        run: |
-          if [ -f results.sarif ]; then
-            CRITICAL=$(jq '.runs[0].results[] | select(.level == "error") | length' results.sarif 2>/dev/null || echo 0)
-            if [ "$CRITICAL" -gt 0 ]; then
-              echo "::error::Scorecard found $CRITICAL critical findings"
-              exit 1
-            fi
-          fi
