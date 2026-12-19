@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx serve -s . -l 8080",
+    "dev": "npx serve . -l 8080",
     "build": "node scripts/build.mjs",
-    "preview": "npx serve -s dist -l 8080",
+    "preview": "npx serve dist -l 8080",
     "lighthouse": "lhci autorun"
   },
   "devDependencies": {
