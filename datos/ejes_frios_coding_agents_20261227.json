@@ -1,0 +1,172 @@
+{
+  "fuente": "artificialanalysis.ai/es/agents/coding-agents",
+  "extraido": "2026-12-27T20:55:21",
+  "metodologia": {
+    "evals": [
+      "frontiercode-v2.0",
+      "swe-atlas-qna",
+      "terminal-bench-v4"
+    ],
+    "pesos": {
+      "frontiercode-v2.0": 0.3333333333333333,
+      "swe-atlas-qna": 0.3333333333333333,
+      "terminal-bench-v4": 0.3333333333333333
+    },
+    "indexScore": "mean aritmetico ponderado de mean.reward (coincide exacto con mean.reward)"
+  },
+  "agentes": [
+    {
+      "agent": "Muse Code",
+      "slug": "muse-code",
+      "model": "Muse Wonder Full (Max)",
+      "harness": "e9150db5061429910b5341e4f8bdc7a1",
+      "index": 0.544774603562507,
+      "isUnavailable": true,
+      "costUsd": null,
+      "wallSec": 2023.26472379711,
+      "steps": 202.387884218529,
+      "totalTokens": 15707547.1206419,
+      "evals": {
+        "frontiercode-v2.0": 0.350192171717172,
+        "swe-atlas-qna": 0.688172043010753,
+        "terminal-bench-v4": 0.595959595959596
+      }
+    },
+    {
+      "agent": "Kimi Code CLI",
+      "slug": "kimi-code-cli",
+      "model": "Kimi K3.1 Pro (Max)",
+      "harness": "d2f54148e4c482373e6da4230a464711",
+      "index": 0.486380305745628,
+      "isUnavailable": false,
+      "costUsd": 2.9446441852492624,
+      "wallSec": 2508.52910999783,
+      "steps": 185.224937547518,
+      "totalTokens": 8893459.6281362,
+      "evals": {
+        "frontiercode-v2.0": 0.220219444444444,
+        "swe-atlas-qna": 0.567204301075269,
+        "terminal-bench-v4": 0.671717171717172
+      }
+    },
+    {
+      "agent": "GitHub Copilot CLI",
+      "slug": "copilot-cli",
+      "model": "MAI Code 2.1 (Max)",
+      "harness": null,
+      "index": 0.534983471814923,
+      "isUnavailable": true,
+      "costUsd": 0.521124278045916,
+      "wallSec": 2232.70667215162,
+      "steps": 208.133811230585,
+      "totalTokens": 10381845.3132399,
+      "evals": {
+        "frontiercode-v2.0": 0.392177525252525,
+        "swe-atlas-qna": 0.67741935483871,
+        "terminal-bench-v4": 0.535353535353535
+      }
+    },
+    {
+      "agent": "Grok Build",
+      "slug": "grok-build",
+      "model": "Grok 4.7 (Xhigh)",
+      "harness": null,
+      "index": 0.416396947974367,
+      "isUnavailable": false,
+      "costUsd": 15.3499017442707,
+      "wallSec": 2197.9586924351,
+      "steps": 174.243021613989,
+      "totalTokens": 17067118.8290703,
+      "evals": {
+        "frontiercode-v2.0": 0.296926262626263,
+        "swe-atlas-qna": 0.629032258064516,
+        "terminal-bench-v4": 0.323232323232323
+      }
+    },
+    {
+      "agent": "Codex",
+      "slug": "codex",
+      "model": "GPT-6.3 Astra (Max)",
+      "harness": "bfc98a2316b83cc166359582d5a49452",
+      "index": 0.552875931356577,
+      "isUnavailable": false,
+      "costUsd": 6.19719049464992,
+      "wallSec": 1360.29265045617,
+      "steps": 90.1862713153036,
+      "totalTokens": 6577384.91364464,
+      "evals": {
+        "frontiercode-v2.0": 0.445936363636364,
+        "swe-atlas-qna": 0.551075268817204,
+        "terminal-bench-v4": 0.661616161616162
+      }
+    },
+    {
+      "agent": "Antigravity CLI",
+      "slug": "antigravity-cli",
+      "model": "Gemini 4 Neon (Xhigh)",
+      "harness": "f948d81fa1db740316fb944419e33fd8",
+      "index": 0.588079094710547,
+      "isUnavailable": false,
+      "costUsd": 9.958996318481217,
+      "wallSec": 1828.75852370479,
+      "steps": 177.215786901271,
+      "totalTokens": 13871537.3572825,
+      "evals": {
+        "frontiercode-v2.0": 0.430252272727273,
+        "swe-atlas-qna": 0.67741935483871,
+        "terminal-bench-v4": 0.656565656565657
+      }
+    },
+    {
+      "agent": "DeepSeek Harness",
+      "slug": "deepseek-harness",
+      "model": "DeepSeek V4.1 Flash 1214 (Max)",
+      "harness": "f2a45db5e76fe3bbb8d860dd7a5d63a2",
+      "index": 0.489892345497991,
+      "isUnavailable": false,
+      "costUsd": 0.4341931151733205,
+      "wallSec": 1162.73635673944,
+      "steps": 78.657651786684,
+      "totalTokens": 15696555.7928478,
+      "evals": {
+        "frontiercode-v2.0": 0.294864393939394,
+        "swe-atlas-qna": 0.634408602150538,
+        "terminal-bench-v4": 0.54040404040404
+      }
+    },
+    {
+      "agent": "Claude Code",
+      "slug": "claude-code",
+      "model": "Claude Opus 5.6 (Max, Default Fallback)",
+      "harness": "7e60c926e3624461a40cc4da6a521621",
+      "index": 0.597972770717932,
+      "isUnavailable": false,
+      "costUsd": 10.923574164270978,
+      "wallSec": 3913.41561265885,
+      "steps": 69.8717551862713,
+      "totalTokens": 21884595.4166395,
+      "evals": {
+        "frontiercode-v2.0": 0.531780808080808,
+        "swe-atlas-qna": 0.575268817204301,
+        "terminal-bench-v4": 0.686868686868687
+      }
+    },
+    {
+      "agent": "Mistral Vibe",
+      "slug": "mistral-vibe",
+      "model": "Mistral 5 Flash (Max)",
+      "harness": "1a70c4d22ec52207f2a0f105fbdd2aab",
+      "index": 0.474561426088845,
+      "isUnavailable": false,
+      "costUsd": 0.633322160007934,
+      "wallSec": 1472.9232733518,
+      "steps": 104.954545454545,
+      "totalTokens": 17209236.7355002,
+      "evals": {
+        "frontiercode-v2.0": 0.26434898989899,
+        "swe-atlas-qna": 0.629032258064516,
+        "terminal-bench-v4": 0.53030303030303
+      }
+    }
+  ]
+}
